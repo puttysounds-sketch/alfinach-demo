@@ -1,0 +1,2869 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alfinach Social - Plataforma Social Comunitaria</title>
+    <meta name="description" content="Conecta con personas, descubre eventos y comparte anuncios en tu comunidad.">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2E7D32;
+            --secondary: #FF6D00;
+            --background: #FFFFFF;
+            --text: #333333;
+            --accent: #4CAF50;
+            --light-gray: #f5f5f5;
+            --border: #e0e0e0;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Roboto', sans-serif;
+        }
+        
+        body {
+            background-color: var(--light-gray);
+            color: var(--text);
+            line-height: 1.6;
+        }
+        
+        .app-container {
+            max-width: 414px;
+            height: 736px;
+            margin: 20px auto;
+            background-color: var(--background);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+        
+        .app-header {
+            background-color: var(--primary);
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .app-title {
+            font-size: 20px;
+            font-weight: 500;
+        }
+        
+        .language-selector {
+            background-color: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        
+        .content-area {
+            flex: 1;
+            overflow-y: auto;
+            padding: 15px;
+        }
+        
+        .section {
+            display: none;
+        }
+        
+        .section.active {
+            display: block;
+        }
+        
+        .section-title {
+            font-size: 24px;
+            font-weight: 500;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+        
+        .card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .card-title {
+            font-size: 18px;
+            font-weight: 500;
+            margin-bottom: 10px;
+        }
+        
+        .card-content {
+            color: #666;
+            margin-bottom: 10px;
+        }
+        
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 14px;
+            color: #888;
+        }
+        
+        .btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 500;
+            margin-top: 10px;
+            transition: background-color 0.2s;
+        }
+        
+        .btn:hover {
+            background-color: #1B5E20;
+        }
+        
+        .btn-secondary {
+            background-color: var(--secondary);
+        }
+        
+        .btn-secondary:hover {
+            background-color: #E65100;
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+        }
+        
+        .btn-outline:hover {
+            background-color: rgba(46, 125, 50, 0.1);
+        }
+        
+        .notification-badge {
+            background-color: var(--secondary);
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            position: absolute;
+            top: -5px;
+            right: -5px;
+        }
+        
+        .tab-container {
+            display: flex;
+            background-color: white;
+            border-top: 1px solid var(--border);
+        }
+        
+        .tab {
+            flex: 1;
+            text-align: center;
+            padding: 12px 0;
+            cursor: pointer;
+            position: relative;
+            transition: color 0.2s;
+        }
+        
+        .tab:hover {
+            color: var(--primary);
+        }
+        
+        .tab.active {
+            color: var(--primary);
+        }
+        
+        .tab i {
+            font-size: 20px;
+            margin-bottom: 5px;
+        }
+        
+        .tab span {
+            display: block;
+            font-size: 12px;
+        }
+        
+        .notification-item {
+            display: flex;
+            align-items: center;
+            padding: 12px;
+            border-bottom: 1px solid var(--border);
+            transition: background-color 0.2s;
+        }
+        
+        .notification-item:hover {
+            background-color: rgba(0, 0, 0, 0.02);
+        }
+        
+        .notification-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--light-gray);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            color: var(--primary);
+        }
+        
+        .notification-content {
+            flex: 1;
+        }
+        
+        .notification-title {
+            font-weight: 500;
+            margin-bottom: 3px;
+        }
+        
+        .notification-time {
+            font-size: 12px;
+            color: #888;
+        }
+        
+        .chat-list {
+            display: flex;
+            align-items: center;
+            padding: 12px;
+            border-bottom: 1px solid var(--border);
+            transition: background-color 0.2s;
+            cursor: pointer;
+        }
+        
+        .chat-list:hover {
+            background-color: rgba(0, 0, 0, 0.02);
+        }
+        
+        .chat-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: var(--light-gray);
+            margin-right: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-weight: 500;
+            overflow: hidden;
+        }
+        
+        .chat-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .chat-info {
+            flex: 1;
+        }
+        
+        .chat-name {
+            font-weight: 500;
+            margin-bottom: 3px;
+        }
+        
+        .chat-preview {
+            font-size: 14px;
+            color: #666;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        .chat-time {
+            font-size: 12px;
+            color: #888;
+        }
+        
+        .profile-header {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px 0;
+        }
+        
+        .profile-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background-color: var(--light-gray);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-size: 40px;
+            margin-bottom: 15px;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.2s;
+        }
+        
+        .profile-avatar:hover {
+            transform: scale(1.05);
+        }
+        
+        .profile-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .profile-name {
+            font-size: 22px;
+            font-weight: 500;
+            margin-bottom: 5px;
+        }
+        
+        .profile-bio {
+            color: #666;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .profile-stats {
+            display: flex;
+            justify-content: space-around;
+            width: 100%;
+            padding: 15px 0;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .stat {
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 18px;
+            font-weight: 500;
+        }
+        
+        .stat-label {
+            font-size: 14px;
+            color: #666;
+        }
+        
+        .ai-suggestion {
+            background-color: rgba(76, 175, 80, 0.1);
+            border-left: 4px solid var(--accent);
+            padding: 10px 15px;
+            margin: 15px 0;
+            border-radius: 0 5px 5px 0;
+            transition: background-color 0.2s;
+        }
+        
+        .ai-suggestion:hover {
+            background-color: rgba(76, 175, 80, 0.15);
+        }
+        
+        .ai-suggestion-title {
+            font-weight: 500;
+            color: var(--primary);
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .ai-suggestion-title i {
+            margin-right: 8px;
+        }
+        
+        .event-date {
+            background-color: var(--primary);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 14px;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+        
+        .announcement-category {
+            background-color: var(--secondary);
+            color: white;
+            padding: 3px 8px;
+            border-radius: 3px;
+            font-size: 12px;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+        
+        .user-card {
+            display: flex;
+            align-items: center;
+            padding: 12px;
+            border-bottom: 1px solid var(--border);
+            transition: background-color 0.2s;
+        }
+        
+        .user-card:hover {
+            background-color: rgba(0, 0, 0, 0.02);
+        }
+        
+        .user-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: var(--light-gray);
+            margin-right: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-weight: 500;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.2s;
+        }
+        
+        .user-avatar:hover {
+            transform: scale(1.05);
+        }
+        
+        .user-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .user-info {
+            flex: 1;
+        }
+        
+        .user-name {
+            font-weight: 500;
+            margin-bottom: 3px;
+        }
+        
+        .user-bio {
+            font-size: 14px;
+            color: #666;
+        }
+        
+        .user-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .btn-small {
+            padding: 5px 10px;
+            font-size: 12px;
+        }
+        
+        .floating-btn {
+            position: fixed;
+            bottom: 80px;
+            right: 20px;
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background-color: var(--secondary);
+            color: white;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 3px 5px rgba(0, 0, 0, 0.2);
+            cursor: pointer;
+            font-size: 24px;
+            transition: transform 0.2s, box-shadow 0.2s;
+            z-index: 100;
+        }
+        
+        .floating-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .notification-settings {
+            margin-top: 20px;
+        }
+        
+        .setting-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .toggle {
+            position: relative;
+            width: 50px;
+            height: 26px;
+            background-color: #ccc;
+            border-radius: 13px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .toggle.active {
+            background-color: var(--primary);
+        }
+        
+        .toggle-slider {
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 20px;
+            height: 20px;
+            background-color: white;
+            border-radius: 50%;
+            transition: transform 0.3s;
+        }
+        
+        .toggle.active .toggle-slider {
+            transform: translateX(24px);
+        }
+        
+        .image-container {
+            width: 100%;
+            height: 180px;
+            border-radius: 8px;
+            overflow: hidden;
+            margin-bottom: 10px;
+            position: relative;
+            background-color: var(--light-gray);
+        }
+        
+        .image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+        
+        .image-container:hover img {
+            transform: scale(1.05);
+        }
+        
+        .image-gallery {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+            overflow-x: auto;
+            padding-bottom: 5px;
+        }
+        
+        .gallery-item {
+            min-width: 100px;
+            height: 100px;
+            border-radius: 8px;
+            overflow: hidden;
+            background-color: var(--light-gray);
+            transition: transform 0.2s;
+        }
+        
+        .gallery-item:hover {
+            transform: scale(1.05);
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .image-upload-btn {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background-color: var(--secondary);
+            color: white;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        
+        .image-upload-btn:hover {
+            transform: scale(1.1);
+        }
+        
+        .logo-container {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+        
+        .logo-image {
+            width: 280px;
+            height: auto;
+            transition: transform 0.3s;
+        }
+        
+        .logo-image:hover {
+            transform: scale(1.03);
+        }
+        
+        .welcome-text {
+            text-align: center;
+            font-size: 18px;
+            line-height: 1.5;
+            color: var(--text);
+            margin-bottom: 40px;
+            padding: 0 20px;
+        }
+        
+        .welcome-cta {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .welcome-cta .btn {
+            padding: 15px 30px;
+            font-size: 18px;
+            border-radius: 30px;
+            transition: transform 0.2s;
+        }
+        
+        .welcome-cta .btn:hover {
+            transform: scale(1.05);
+        }
+        
+        .chat-message {
+            display: flex;
+            margin-bottom: 15px;
+        }
+        
+        .chat-message.sent {
+            justify-content: flex-end;
+        }
+        
+        .chat-bubble {
+            max-width: 70%;
+            padding: 10px 15px;
+            border-radius: 18px;
+            position: relative;
+        }
+        
+        .chat-message.received .chat-bubble {
+            background-color: var(--light-gray);
+            border-bottom-left-radius: 5px;
+        }
+        
+        .chat-message.sent .chat-bubble {
+            background-color: var(--primary);
+            color: white;
+            border-bottom-right-radius: 5px;
+        }
+        
+        .chat-image {
+            max-width: 200px;
+            border-radius: 10px;
+            margin-top: 5px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        
+        .chat-image:hover {
+            transform: scale(1.03);
+        }
+        
+        .chat-input-container {
+            display: flex;
+            align-items: center;
+            padding: 10px;
+            background-color: white;
+            border-top: 1px solid var(--border);
+        }
+        
+        .chat-input {
+            flex: 1;
+            padding: 10px 15px;
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            margin-right: 10px;
+        }
+        
+        .chat-send-btn, .chat-image-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        
+        .chat-send-btn:hover, .chat-image-btn:hover {
+            transform: scale(1.1);
+        }
+        
+        .chat-send-btn {
+            background-color: var(--primary);
+            color: white;
+            margin-right: 5px;
+        }
+        
+        .chat-image-btn {
+            background-color: var(--light-gray);
+            color: var(--text);
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 400px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .modal-title {
+            font-size: 18px;
+            font-weight: 500;
+        }
+        
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #666;
+            transition: color 0.2s;
+        }
+        
+        .close-modal:hover {
+            color: #000;
+        }
+        
+        .image-preview-container {
+            width: 100%;
+            height: 200px;
+            border: 2px dashed var(--border);
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        
+        .image-preview-container:hover {
+            background-color: rgba(0, 0, 0, 0.02);
+        }
+        
+        .image-preview-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .image-preview-placeholder {
+            text-align: center;
+            color: #888;
+        }
+        
+        .image-preview-placeholder i {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+        
+        .modal-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+        
+        .btn-cancel {
+            background-color: transparent;
+            border: 1px solid var(--border);
+            color: var(--text);
+        }
+        
+        .chat-conversation {
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .chat-header {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            background-color: white;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .chat-back-btn {
+            background: none;
+            border: none;
+            font-size: 18px;
+            margin-right: 15px;
+            cursor: pointer;
+            color: var(--text);
+            transition: color 0.2s;
+        }
+        
+        .chat-back-btn:hover {
+            color: var(--primary);
+        }
+        
+        .chat-header-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--light-gray);
+            margin-right: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-weight: 500;
+            overflow: hidden;
+        }
+        
+        .chat-header-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .chat-header-info {
+            flex: 1;
+        }
+        
+        .chat-header-name {
+            font-weight: 500;
+        }
+        
+        .chat-header-status {
+            font-size: 12px;
+            color: #888;
+        }
+        
+        .chat-messages-container {
+            flex: 1;
+            overflow-y: auto;
+            padding: 15px;
+            background-color: var(--light-gray);
+        }
+        
+        .notification-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--light-gray);
+            margin-right: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-weight: 500;
+            overflow: hidden;
+        }
+        
+        .notification-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .fullscreen-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .fullscreen-image {
+            max-width: 90%;
+            max-height: 90%;
+            object-fit: contain;
+        }
+        
+        .close-fullscreen {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 30px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        
+        .close-fullscreen:hover {
+            transform: scale(1.2);
+        }
+        
+        @media (max-width: 414px) {
+            .app-container {
+                margin: 0;
+                border-radius: 0;
+                height: 100vh;
+            }
+        }
+        
+        .notification-toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--primary);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 5px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+            z-index: 3000;
+            display: flex;
+            align-items: center;
+            max-width: 80%;
+            animation: slideUp 0.3s ease-out;
+        }
+        
+        .notification-content {
+            flex: 1;
+            margin-right: 10px;
+        }
+        
+        .notification-close {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 18px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        
+        .notification-close:hover {
+            transform: scale(1.2);
+        }
+        
+        @keyframes slideUp {
+            from {
+                transform: translate(-50%, 100px);
+                opacity: 0;
+            }
+            to {
+                transform: translate(-50%, 0);
+                opacity: 1;
+            }
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+        
+        .form-group input, 
+        .form-group textarea, 
+        .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid var(--border);
+            border-radius: 5px;
+            font-family: 'Roboto', sans-serif;
+            font-size: 14px;
+        }
+        
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+        
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        .login-container {
+            max-width: 350px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .login-title {
+            text-align: center;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+        
+        .register-link {
+            text-align: center;
+            margin-top: 15px;
+            font-size: 14px;
+        }
+        
+        .register-link a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .register-link a:hover {
+            text-decoration: underline;
+        }
+        
+        .divider {
+            display: flex;
+            align-items: center;
+            margin: 20px 0;
+        }
+        
+        .divider::before,
+        .divider::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background-color: var(--border);
+        }
+        
+        .divider span {
+            padding: 0 10px;
+            color: #888;
+            font-size: 14px;
+        }
+        
+        .social-login {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .social-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 1px solid var(--border);
+            background-color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .social-btn:hover {
+            transform: scale(1.1);
+        }
+        
+        .social-btn.google {
+            color: #DB4437;
+        }
+        
+        .social-btn.facebook {
+            color: #4267B2;
+        }
+        
+        .image-upload-area {
+            border: 2px dashed var(--border);
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            margin-bottom: 15px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        
+        .image-upload-area:hover {
+            background-color: rgba(0, 0, 0, 0.02);
+        }
+        
+        .image-upload-area i {
+            font-size: 40px;
+            color: #888;
+            margin-bottom: 10px;
+        }
+        
+        .image-upload-area p {
+            color: #888;
+            margin-bottom: 5px;
+        }
+        
+        .image-upload-area small {
+            color: #aaa;
+        }
+        
+        .uploaded-images {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .uploaded-image {
+            position: relative;
+            width: 100px;
+            height: 100px;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        .uploaded-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .remove-image {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background-color: rgba(0, 0, 0, 0.5);
+            color: white;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        
+        .event-form, .announcement-form {
+            max-width: 400px;
+            margin: 0 auto;
+        }
+        
+        .datetime-group {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .datetime-group .form-group {
+            flex: 1;
+        }
+        
+        .location-input {
+            position: relative;
+        }
+        
+        .location-input i {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #888;
+        }
+        
+        .category-select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid var(--border);
+            border-radius: 5px;
+            background-color: white;
+            font-family: 'Roboto', sans-serif;
+            font-size: 14px;
+            cursor: pointer;
+        }
+        
+        .search-container {
+            position: relative;
+            margin-bottom: 15px;
+        }
+        
+        .search-input {
+            width: 100%;
+            padding: 10px 15px 10px 40px;
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            font-family: 'Roboto', sans-serif;
+            font-size: 14px;
+        }
+        
+        .search-icon {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #888;
+        }
+        
+        .filter-container {
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .filter-chip {
+            padding: 5px 12px;
+            border-radius: 20px;
+            background-color: var(--light-gray);
+            color: var(--text);
+            font-size: 14px;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .filter-chip.active {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: #888;
+        }
+        
+        .empty-state i {
+            font-size: 48px;
+            margin-bottom: 15px;
+            color: #ccc;
+        }
+        
+        .empty-state p {
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <div class="app-header">
+            <div class="app-title">Alfinach Social</div>
+            <select class="language-selector" id="languageSelector">
+                <option value="es" selected>Español</option>
+                <option value="en">English</option>
+                <option value="ru">Русский</option>
+            </select>
+        </div>
+        
+        <div class="content-area">
+            <!-- Sección Inicio -->
+            <div class="section active" id="home">
+                <div class="logo-container">
+                    <img src="https://z-cdn-media.chatglm.cn/files/6569f097-2f09-4367-8a9d-6873faa327a9_Gemini_Generated_Image_crg4eacrg4eacrg4.png?auth_key=1788366040-cc3f896577fc4e4ba1b3fc4d0a714bfb-0-2369757906aed5dd908b96a8b69676cc" alt="Logo Alfinach Social" class="logo-image">
+                </div>
+                
+                <div class="welcome-text">
+                    Bienvenido a la plataforma social donde puedes conectar con personas de tu comunidad, 
+                    descubrir eventos emocionantes y compartir anuncios que interesan a todos. 
+                    Únete a la conversación y participa activamente para construir una red más fuerte.
+                </div>
+                
+                <div class="welcome-cta">
+                    <button class="btn" id="joinCommunityBtn">Unirse a la comunidad</button>
+                </div>
+            </div>
+            
+            <!-- Sección Eventos -->
+            <div class="section" id="events">
+                <h2 class="section-title" data-i18n="events.title">Eventos</h2>
+                
+                <div class="search-container">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" class="search-input" placeholder="Buscar eventos..." data-i18n-placeholder="events.search">
+                </div>
+                
+                <div class="filter-container">
+                    <div class="filter-chip active" data-filter="all">Todos</div>
+                    <div class="filter-chip" data-filter="today">Hoy</div>
+                    <div class="filter-chip" data-filter="week">Esta semana</div>
+                    <div class="filter-chip" data-filter="music">Música</div>
+                    <div class="filter-chip" data-filter="food">Comida</div>
+                    <div class="filter-chip" data-filter="sports">Deportes</div>
+                </div>
+                
+                <div class="card">
+                    <div class="image-container">
+                        <img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Concierto en el Parque">
+                    </div>
+                    <div class="card-title">Concierto en el Parque</div>
+                    <div class="event-date">15 Jun, 19:00</div>
+                    <div class="card-content">
+                        Únete a nosotros para una noche de música en vivo en el hermoso Parque Central. Habrá food trucks y actividades para toda la familia.
+                    </div>
+                    <div class="card-footer">
+                        <span><i class="fas fa-map-marker-alt"></i> Parque Central</span>
+                        <span><i class="fas fa-users"></i> 45 asistentes</span>
+                    </div>
+                    <button class="btn" data-i18n="events.attend">Asistir</button>
+                </div>
+                
+                <div class="card">
+                    <div class="image-container">
+                        <img src="https://images.unsplash.com/photo-1556910103-1c02745aae45?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Taller de Cocina Italiana">
+                    </div>
+                    <div class="card-title">Taller de Cocina Italiana</div>
+                    <div class="event-date">20 Jun, 18:30</div>
+                    <div class="card-content">
+                        Aprende a preparar auténtica pasta italiana con nuestro chef invitado. Incluye ingredientes y degustación.
+                    </div>
+                    <div class="card-footer">
+                        <span><i class="fas fa-map-marker-alt"></i> Centro Cultural</span>
+                        <span><i class="fas fa-users"></i> 12 asistentes</span>
+                    </div>
+                    <button class="btn" data-i18n="events.attend">Asistir</button>
+                </div>
+                
+                <div class="ai-suggestion">
+                    <div class="ai-suggestion-title">
+                        <i class="fas fa-lightbulb"></i> <span data-i18n="ai.suggestion">Sugerencia de IA</span>
+                    </div>
+                    <div data-i18n="ai.eventDescription">
+                        ¿Te gustaría mejorar la descripción de tu evento? La IA puede ayudarte a hacerlo más atractivo.
+                    </div>
+                    <button class="btn btn-small" data-i18n="ai.improve">Mejorar con IA</button>
+                </div>
+                
+                <button class="floating-btn" id="createEventBtn">
+                    <i class="fas fa-plus"></i>
+                </button>
+            </div>
+            
+            <!-- Sección Anuncios -->
+            <div class="section" id="announcements">
+                <h2 class="section-title" data-i18n="announcements.title">Anuncios</h2>
+                
+                <div class="search-container">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" class="search-input" placeholder="Buscar anuncios..." data-i18n-placeholder="announcements.search">
+                </div>
+                
+                <div class="filter-container">
+                    <div class="filter-chip active" data-filter="all">Todos</div>
+                    <div class="filter-chip" data-filter="jobs">Empleo</div>
+                    <div class="filter-chip" data-filter="services">Servicios</div>
+                    <div class="filter-chip" data-filter="products">Productos</div>
+                    <div class="filter-chip" data-filter="housing">Vivienda</div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-title">Se busca profesor de inglés</div>
+                    <div class="announcement-category">Empleo</div>
+                    <div class="card-content">
+                        Academia de idiomas busca profesor nativo de inglés para clases presenciales y online. Experiencia mínima 2 años.
+                    </div>
+                    <div class="image-gallery">
+                        <div class="gallery-item">
+                            <img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1169&q=80" alt="Clase de inglés">
+                        </div>
+                        <div class="gallery-item">
+                            <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Aula de clases">
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <span><i class="fas fa-clock"></i> Publicado hace 2 días</span>
+                        <span><i class="fas fa-eye"></i> 45 visitas</span>
+                    </div>
+                    <button class="btn" data-i18n="announcements.contact">Contactar</button>
+                </div>
+                
+                <div class="card">
+                    <div class="card-title">Venta de bicicleta de montaña</div>
+                    <div class="announcement-category">Productos</div>
+                    <div class="card-content">
+                        Bicicleta de montaña en excelente estado. Cuadro 29", 21 velocidades, suspensiones delanteras. Usada solo 3 veces.
+                    </div>
+                    <div class="image-gallery">
+                        <div class="gallery-item">
+                            <img src="https://images.unsplash.com/photo-1532298229144-0ec0c57515c7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Bicicleta de montaña">
+                        </div>
+                        <div class="gallery-item">
+                            <img src="https://images.unsplash.com/photo-1559301954-275921f5d5b3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Detalle bicicleta">
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <span><i class="fas fa-clock"></i> Publicado hace 1 día</span>
+                        <span><i class="fas fa-eye"></i> 28 visitas</span>
+                    </div>
+                    <button class="btn" data-i18n="announcements.contact">Contactar</button>
+                </div>
+                
+                <div class="ai-suggestion">
+                    <div class="ai-suggestion-title">
+                        <i class="fas fa-lightbulb"></i> <span data-i18n="ai.suggestion">Sugerencia de IA</span>
+                    </div>
+                    <div data-i18n="ai.announcementPrice">
+                        Según el mercado actual, el precio recomendado para tu bicicleta sería entre €250-€300.
+                    </div>
+                </div>
+                
+                <button class="floating-btn" id="createAnnouncementBtn">
+                    <i class="fas fa-plus"></i>
+                </button>
+            </div>
+            
+            <!-- Sección Usuarios -->
+            <div class="section" id="users">
+                <h2 class="section-title" data-i18n="users.title">Usuarios</h2>
+                
+                <div class="search-container">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" class="search-input" placeholder="Buscar usuarios..." data-i18n-placeholder="users.search">
+                </div>
+                
+                <div class="user-card">
+                    <div class="user-avatar">
+                        <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=687&q=80" alt="Ana García">
+                    </div>
+                    <div class="user-info">
+                        <div class="user-name">Ana García</div>
+                        <div class="user-bio">Amante de la música y los eventos culturales</div>
+                    </div>
+                    <div class="user-actions">
+                        <button class="btn btn-small btn-outline" data-i18n="users.follow">Seguir</button>
+                    </div>
+                </div>
+                
+                <div class="user-card">
+                    <div class="user-avatar">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=687&q=80" alt="Carlos Ruiz">
+                    </div>
+                    <div class="user-info">
+                        <div class="user-name">Carlos Ruiz</div>
+                        <div class="user-bio">Profesor de inglés y viajero apasionado</div>
+                    </div>
+                    <div class="user-actions">
+                        <button class="btn btn-small btn-outline" data-i18n="users.follow">Seguir</button>
+                    </div>
+                </div>
+                
+                <div class="user-card">
+                    <div class="user-avatar">
+                        <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=688&q=80" alt="María López">
+                    </div>
+                    <div class="user-info">
+                        <div class="user-name">María López</div>
+                        <div class="user-bio">Diseñadora gráfica y fotógrafa amateur</div>
+                    </div>
+                    <div class="user-actions">
+                        <button class="btn btn-small btn-outline" data-i18n="users.follow">Seguir</button>
+                    </div>
+                </div>
+                
+                <div class="ai-suggestion">
+                    <div class="ai-suggestion-title">
+                        <i class="fas fa-lightbulb"></i> <span data-i18n="ai.suggestion">Sugerencia de IA</span>
+                    </div>
+                    <div data-i18n="ai.userConnection">
+                        Basado en tus intereses, te recomendamos conectar con Ana García, ya que compartís afinidad por eventos culturales.
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Sección Chat -->
+            <div class="section" id="chat">
+                <h2 class="section-title" data-i18n="chat.title">Mensajes</h2>
+                
+                <div class="chat-list" id="chatWithAna">
+                    <div class="chat-avatar">
+                        <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=687&q=80" alt="Ana García">
+                    </div>
+                    <div class="chat-info">
+                        <div class="chat-name">Ana García</div>
+                        <div class="chat-preview">¿Vas al concierto del sábado?</div>
+                    </div>
+                    <div class="chat-time">10:30</div>
+                </div>
+                
+                <div class="chat-list" id="chatWithCarlos">
+                    <div class="chat-avatar">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=687&q=80" alt="Carlos Ruiz">
+                    </div>
+                    <div class="chat-info">
+                        <div class="chat-name">Carlos Ruiz</div>
+                        <div class="chat-preview">Clase mañana a las 10</div>
+                    </div>
+                    <div class="chat-time">Ayer</div>
+                </div>
+                
+                <div class="ai-suggestion">
+                    <div class="ai-suggestion-title">
+                        <i class="fas fa-lightbulb"></i> <span data-i18n="ai.suggestion">Sugerencia de IA</span>
+                    </div>
+                    <div data-i18n="ai.chatResponse">
+                        Respuesta sugerida: "Sí, me encantaría ir. ¿A qué hora nos encontramos?"
+                    </div>
+                    <button class="btn btn-small" data-i18n="ai.useResponse">Usar respuesta</button>
+                </div>
+                
+                <button class="floating-btn" id="newChatBtn">
+                    <i class="fas fa-edit"></i>
+                </button>
+            </div>
+            
+            <!-- Sección Perfil -->
+            <div class="section" id="profile">
+                <div class="profile-header">
+                    <div class="profile-avatar">
+                        <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=580&q=80" alt="John Doe">
+                        <button class="image-upload-btn" id="changeProfilePicBtn">
+                            <i class="fas fa-camera"></i>
+                        </button>
+                    </div>
+                    <div class="profile-name">John Doe</div>
+                    <div class="profile-bio">Entusiasta de la tecnología y los eventos sociales</div>
+                    <button class="btn btn-outline" data-i18n="profile.edit">Editar perfil</button>
+                </div>
+                
+                <div class="profile-stats">
+                    <div class="stat">
+                        <div class="stat-value">12</div>
+                        <div class="stat-label" data-i18n="profile.events">Eventos</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value">5</div>
+                        <div class="stat-label" data-i18n="profile.announcements">Anuncios</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value">28</div>
+                        <div class="stat-label" data-i18n="profile.followers">Seguidores</div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-title" data-i18n="profile.myEvents">Mis Eventos</div>
+                    <div class="image-container">
+                        <img src="https://images.unsplash.com/photo-1540573133985-87b6da6d54a9?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Meetup de Tecnología">
+                    </div>
+                    <div class="card-content">
+                        <div class="event-date">25 Jun, 17:00</div>
+                        <div><strong>Meetup de Tecnología</strong></div>
+                        <div>Centro de Innovación</div>
+                    </div>
+                    <button class="btn btn-outline" data-i18n="profile.viewAll">Ver todos</button>
+                </div>
+                
+                <div class="ai-suggestion">
+                    <div class="ai-suggestion-title">
+                        <i class="fas fa-lightbulb"></i> <span data-i18n="ai.suggestion">Sugerencia de IA</span>
+                    </div>
+                    <div data-i18n="ai.profileImprovement">
+                        Tu perfil podría ser más atractivo si añades una foto y completas tu biografía con más detalles sobre tus intereses.
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Sección Notificaciones -->
+            <div class="section" id="notifications">
+                <h2 class="section-title" data-i18n="notifications.title">Notificaciones</h2>
+                
+                <div class="notification-item">
+                    <div class="notification-icon">
+                        <i class="fas fa-calendar"></i>
+                    </div>
+                    <div class="notification-content">
+                        <div class="notification-title">Recordatorio de evento</div>
+                        <div>Concierto en el Parque comienza en 2 horas</div>
+                    </div>
+                    <div class="notification-time">17:00</div>
+                </div>
+                
+                <div class="notification-item">
+                    <div class="notification-avatar">
+                        <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=687&q=80" alt="Ana García">
+                    </div>
+                    <div class="notification-content">
+                        <div class="notification-title">Nuevo seguidor</div>
+                        <div>Ana García ha empezado a seguirte</div>
+                    </div>
+                    <div class="notification-time">Ayer</div>
+                </div>
+                
+                <div class="notification-item">
+                    <div class="notification-icon">
+                        <i class="fas fa-bullhorn"></i>
+                    </div>
+                    <div class="notification-content">
+                        <div class="notification-title">Nuevo anuncio</div>
+                        <div>Se busca profesor de inglés en tu zona</div>
+                    </div>
+                    <div class="notification-time">2 días</div>
+                </div>
+                
+                <div class="notification-item">
+                    <div class="notification-avatar">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=687&q=80" alt="Carlos Ruiz">
+                    </div>
+                    <div class="notification-content">
+                        <div class="notification-title">Nuevo mensaje</div>
+                        <div>Carlos Ruiz: "Clase mañana a las 10"</div>
+                    </div>
+                    <div class="notification-time">3 días</div>
+                </div>
+                
+                <div class="notification-settings">
+                    <h3 data-i18n="notifications.settings">Configuración de notificaciones</h3>
+                    
+                    <div class="setting-item">
+                        <span data-i18n="notifications.events">Eventos</span>
+                        <div class="toggle active" id="eventsToggle">
+                            <div class="toggle-slider"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="setting-item">
+                        <span data-i18n="notifications.messages">Mensajes</span>
+                        <div class="toggle active" id="messagesToggle">
+                            <div class="toggle-slider"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="setting-item">
+                        <span data-i18n="notifications.announcements">Anuncios</span>
+                        <div class="toggle" id="announcementsToggle">
+                            <div class="toggle-slider"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="setting-item">
+                        <span data-i18n="notifications.followers">Seguidores</span>
+                        <div class="toggle active" id="followersToggle">
+                            <div class="toggle-slider"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Sección de Conversación de Chat -->
+            <div class="section" id="chatConversation">
+                <div class="chat-conversation">
+                    <div class="chat-header">
+                        <button class="chat-back-btn" id="backToChatList">
+                            <i class="fas fa-arrow-left"></i>
+                        </button>
+                        <div class="chat-header-avatar">
+                            <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=687&q=80" alt="Ana García">
+                        </div>
+                        <div class="chat-header-info">
+                            <div class="chat-header-name">Ana García</div>
+                            <div class="chat-header-status">En línea</div>
+                        </div>
+                    </div>
+                    
+                    <div class="chat-messages-container">
+                        <div class="chat-message received">
+                            <div class="chat-bubble">
+                                ¡Hola! ¿Vas al concierto del sábado?
+                            </div>
+                        </div>
+                        
+                        <div class="chat-message sent">
+                            <div class="chat-bubble">
+                                Sí, me encantaría ir. ¿A qué hora nos encontramos?
+                            </div>
+                        </div>
+                        
+                        <div class="chat-message received">
+                            <div class="chat-bubble">
+                                ¿Qué te parece si nos vemos a las 18:30 en la entrada principal?
+                            </div>
+                        </div>
+                        
+                        <div class="chat-message sent">
+                            <div class="chat-bubble">
+                                Perfecto, nos vemos allí. ¡Gracias!
+                            </div>
+                        </div>
+                        
+                        <div class="chat-message received">
+                            <div class="chat-bubble">
+                                Por cierto, te envío una foto del lugar para que lo reconozcas fácilmente.
+                                <img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Entrada del parque" class="chat-image">
+                            </div>
+                        </div>
+                        
+                        <div class="chat-message sent">
+                            <div class="chat-bubble">
+                                Genial, gracias por la foto. ¿Habrá comida en el concierto?
+                            </div>
+                        </div>
+                        
+                        <div class="chat-message received">
+                            <div class="chat-bubble">
+                                Sí, habrá food trucks con diferentes opciones. Te envío el menú.
+                                <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ca4b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=987&q=80" alt="Menú de food trucks" class="chat-image">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="chat-input-container">
+                        <input type="text" class="chat-input" placeholder="Escribe un mensaje..." data-i18n-placeholder="chat.typeMessage">
+                        <button class="chat-image-btn" id="chatImageBtn">
+                            <i class="fas fa-image"></i>
+                        </button>
+                        <button class="chat-send-btn">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Sección de Login -->
+            <div class="section" id="login">
+                <div class="login-container">
+                    <h2 class="login-title" data-i18n="login.title">Iniciar sesión</h2>
+                    
+                    <div class="form-group">
+                        <label for="loginEmail" data-i18n="login.email">Email</label>
+                        <input type="email" id="loginEmail" placeholder="tu@email.com">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="loginPassword" data-i18n="login.password">Contraseña</label>
+                        <input type="password" id="loginPassword" placeholder="•••••••••">
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button class="btn" id="loginBtn" data-i18n="login.submit">Iniciar sesión</button>
+                    </div>
+                    
+                    <div class="register-link">
+                        <span data-i18n="login.noAccount">¿No tienes cuenta?</span>
+                        <a href="#" id="registerLink" data-i18n="login.register">Regístrate</a>
+                    </div>
+                    
+                    <div class="divider">
+                        <span data-i18n="login.or">O</span>
+                    </div>
+                    
+                    <div class="social-login">
+                        <div class="social-btn google">
+                            <i class="fab fa-google"></i>
+                        </div>
+                        <div class="social-btn facebook">
+                            <i class="fab fa-facebook-f"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Sección de Registro -->
+            <div class="section" id="register">
+                <div class="login-container">
+                    <h2 class="login-title" data-i18n="register.title">Crear cuenta</h2>
+                    
+                    <div class="form-group">
+                        <label for="registerName" data-i18n="register.name">Nombre completo</label>
+                        <input type="text" id="registerName" placeholder="Juan Pérez">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="registerEmail" data-i18n="register.email">Email</label>
+                        <input type="email" id="registerEmail" placeholder="tu@email.com">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="registerPassword" data-i18n="register.password">Contraseña</label>
+                        <input type="password" id="registerPassword" placeholder="•••••••••">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="registerConfirmPassword" data-i18n="register.confirmPassword">Confirmar contraseña</label>
+                        <input type="password" id="registerConfirmPassword" placeholder="•••••••••">
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button class="btn" id="registerBtn" data-i18n="register.submit">Registrarse</button>
+                    </div>
+                    
+                    <div class="register-link">
+                        <span data-i18n="register.haveAccount">¿Ya tienes cuenta?</span>
+                        <a href="#" id="loginLink" data-i18n="register.login">Inicia sesión</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Sección de Crear Evento -->
+            <div class="section" id="createEvent">
+                <div class="event-form">
+                    <h2 class="section-title" data-i18n="createEvent.title">Crear Evento</h2>
+                    
+                    <div class="form-group">
+                        <label for="eventTitle" data-i18n="createEvent.title">Título del evento</label>
+                        <input type="text" id="eventTitle" placeholder="Concierto en el Parque">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="eventDescription" data-i18n="createEvent.description">Descripción</label>
+                        <textarea id="eventDescription" placeholder="Describe tu evento..."></textarea>
+                    </div>
+                    
+                    <div class="datetime-group">
+                        <div class="form-group">
+                            <label for="eventDate" data-i18n="createEvent.date">Fecha</label>
+                            <input type="date" id="eventDate">
+                        </div>
+                        <div class="form-group">
+                            <label for="eventTime" data-i18n="createEvent.time">Hora</label>
+                            <input type="time" id="eventTime">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group location-input">
+                        <label for="eventLocation" data-i18n="createEvent.location">Ubicación</label>
+                        <input type="text" id="eventLocation" placeholder="Parque Central">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label data-i18n="createEvent.images">Imágenes</label>
+                        <div class="image-upload-area" id="eventImageUpload">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <p data-i18n="createEvent.upload">Haz clic para subir imágenes</p>
+                            <small data-i18n="createEvent.uploadInfo">Máximo 5 imágenes</small>
+                        </div>
+                        <div class="uploaded-images" id="eventUploadedImages"></div>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button class="btn btn-cancel" id="cancelEventBtn" data-i18n="common.cancel">Cancelar</button>
+                        <button class="btn" id="saveEventBtn" data-i18n="common.save">Guardar</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Sección de Crear Anuncio -->
+            <div class="section" id="createAnnouncement">
+                <div class="announcement-form">
+                    <h2 class="section-title" data-i18n="createAnnouncement.title">Crear Anuncio</h2>
+                    
+                    <div class="form-group">
+                        <label for="announcementTitle" data-i18n="createAnnouncement.title">Título</label>
+                        <input type="text" id="announcementTitle" placeholder="Venta de bicicleta">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="announcementDescription" data-i18n="createAnnouncement.description">Descripción</label>
+                        <textarea id="announcementDescription" placeholder="Describe tu anuncio..."></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="announcementCategory" data-i18n="createAnnouncement.category">Categoría</label>
+                        <select class="category-select" id="announcementCategory">
+                            <option value="products" data-i18n="categories.products">Productos</option>
+                            <option value="services" data-i18n="categories.services">Servicios</option>
+                            <option value="jobs" data-i18n="categories.jobs">Empleo</option>
+                            <option value="housing" data-i18n="categories.housing">Vivienda</option>
+                            <option value="other" data-i18n="categories.other">Otros</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="announcementPrice" data-i18n="createAnnouncement.price">Precio (opcional)</label>
+                        <input type="text" id="announcementPrice" placeholder="0.00">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label data-i18n="createAnnouncement.images">Imágenes</label>
+                        <div class="image-upload-area" id="announcementImageUpload">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <p data-i18n="createAnnouncement.upload">Haz clic para subir imágenes</p>
+                            <small data-i18n="createAnnouncement.uploadInfo">Máximo 5 imágenes</small>
+                        </div>
+                        <div class="uploaded-images" id="announcementUploadedImages"></div>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button class="btn btn-cancel" id="cancelAnnouncementBtn" data-i18n="common.cancel">Cancelar</button>
+                        <button class="btn" id="saveAnnouncementBtn" data-i18n="common.save">Guardar</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Sección de Editar Perfil -->
+            <div class="section" id="editProfile">
+                <div class="profile-form">
+                    <h2 class="section-title" data-i18n="editProfile.title">Editar Perfil</h2>
+                    
+                    <div class="profile-header">
+                        <div class="profile-avatar">
+                            <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=580&q=80" alt="John Doe" id="editProfileAvatar">
+                            <button class="image-upload-btn" id="editProfilePicBtn">
+                                <i class="fas fa-camera"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="profileName" data-i18n="editProfile.name">Nombre</label>
+                        <input type="text" id="profileName" value="John Doe">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="profileBio" data-i18n="editProfile.bio">Biografía</label>
+                        <textarea id="profileBio" placeholder="Cuéntanos sobre ti...">Entusiasta de la tecnología y los eventos sociales</textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="profileEmail" data-i18n="editProfile.email">Email</label>
+                        <input type="email" id="profileEmail" value="john@example.com">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="profilePhone" data-i18n="editProfile.phone">Teléfono (opcional)</label>
+                        <input type="tel" id="profilePhone" placeholder="+34 600 000 000">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="profileLocation" data-i18n="editProfile.location">Ubicación (opcional)</label>
+                        <input type="text" id="profileLocation" placeholder="Ciudad, País">
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button class="btn btn-cancel" id="cancelEditProfileBtn" data-i18n="common.cancel">Cancelar</button>
+                        <button class="btn" id="saveProfileBtn" data-i18n="common.save">Guardar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="tab-container">
+            <div class="tab active" data-section="home">
+                <i class="fas fa-home"></i>
+                <span data-i18n="tabs.home">Inicio</span>
+            </div>
+            <div class="tab" data-section="events">
+                <i class="fas fa-calendar"></i>
+                <span data-i18n="tabs.events">Eventos</span>
+            </div>
+            <div class="tab" data-section="announcements">
+                <i class="fas fa-bullhorn"></i>
+                <span data-i18n="tabs.announcements">Anuncios</span>
+            </div>
+            <div class="tab" data-section="users">
+                <i class="fas fa-users"></i>
+                <span data-i18n="tabs.users">Usuarios</span>
+            </div>
+            <div class="tab" data-section="chat">
+                <i class="fas fa-comments"></i>
+                <span data-i18n="tabs.chat">Chat</span>
+                <div class="notification-badge">3</div>
+            </div>
+            <div class="tab" data-section="profile">
+                <i class="fas fa-user"></i>
+                <span data-i18n="tabs.profile">Perfil</span>
+            </div>
+            <div class="tab" data-section="notifications">
+                <i class="fas fa-bell"></i>
+                <span data-i18n="tabs.notifications">Notif.</span>
+                <div class="notification-badge">4</div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal para subir imágenes -->
+    <div class="modal" id="imageUploadModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title" data-i18n="imageUpload.title">Subir imagen</div>
+                <button class="close-modal" id="closeModalBtn">&times;</button>
+            </div>
+            
+            <div class="image-preview-container" id="imagePreviewContainer">
+                <div class="image-preview-placeholder">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <div data-i18n="imageUpload.dragDrop">Arrastra una imagen aquí o haz clic para seleccionar</div>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="imageCaption" data-i18n="imageUpload.caption">Descripción (opcional)</label>
+                <input type="text" id="imageCaption" placeholder="Añade una descripción...">
+            </div>
+            
+            <div class="modal-actions">
+                <button class="btn btn-cancel" id="cancelUploadBtn" data-i18n="common.cancel">Cancelar</button>
+                <button class="btn" id="confirmUploadBtn" data-i18n="common.upload">Subir</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Fullscreen image modal -->
+    <div class="fullscreen-modal" id="fullscreenModal">
+        <button class="close-fullscreen" id="closeFullscreen">&times;</button>
+        <img src="" alt="Imagen completa" class="fullscreen-image" id="fullscreenImage">
+    </div>
+
+    <script>
+        // Sistema de internacionalización
+        const translations = {
+            es: {
+                "home.title": "Inicio",
+                "home.welcome": "Bienvenido a Alfinach Social",
+                "home.description": "Conecta con personas, descubre eventos y comparte anuncios en tu comunidad.",
+                "home.getStarted": "Comenzar",
+                "home.upcomingEvents": "Próximos Eventos",
+                "home.viewAllEvents": "Ver todos los eventos",
+                
+                "events.title": "Eventos",
+                "events.search": "Buscar eventos...",
+                "events.attend": "Asistir",
+                
+                "announcements.title": "Anuncios",
+                "announcements.search": "Buscar anuncios...",
+                "announcements.contact": "Contactar",
+                
+                "users.title": "Usuarios",
+                "users.search": "Buscar usuarios...",
+                "users.follow": "Seguir",
+                
+                "chat.title": "Mensajes",
+                "chat.typeMessage": "Escribe un mensaje...",
+                
+                "profile.edit": "Editar perfil",
+                "profile.events": "Eventos",
+                "profile.announcements": "Anuncios",
+                "profile.followers": "Seguidores",
+                "profile.myEvents": "Mis Eventos",
+                "profile.viewAll": "Ver todos",
+                
+                "notifications.title": "Notificaciones",
+                "notifications.settings": "Configuración de notificaciones",
+                "notifications.events": "Eventos",
+                "notifications.messages": "Mensajes",
+                "notifications.announcements": "Anuncios",
+                "notifications.followers": "Seguidores",
+                
+                "tabs.home": "Inicio",
+                "tabs.events": "Eventos",
+                "tabs.announcements": "Anuncios",
+                "tabs.users": "Usuarios",
+                "tabs.chat": "Chat",
+                "tabs.profile": "Perfil",
+                "tabs.notifications": "Notif.",
+                
+                "ai.suggestion": "Sugerencia de IA",
+                "ai.eventSuggestion": "Basado en tus intereses, te recomendamos el evento \"Concierto en el Parque\" este sábado.",
+                "ai.eventDescription": "¿Te gustaría mejorar la descripción de tu evento? La IA puede ayudarte a hacerlo más atractivo.",
+                "ai.improve": "Mejorar con IA",
+                "ai.announcementPrice": "Según el mercado actual, el precio recomendado para tu bicicleta sería entre €250-€300.",
+                "ai.userConnection": "Basado en tus intereses, te recomendamos conectar con Ana García, ya que compartís afinidad por eventos culturales.",
+                "ai.chatResponse": "Respuesta sugerida: \"Sí, me encantaría ir. ¿A qué hora nos encontramos?\"",
+                "ai.useResponse": "Usar respuesta",
+                "ai.profileImprovement": "Tu perfil podría ser más atractivo si añades una foto y completas tu biografía con más detalles sobre tus intereses.",
+                
+                "login.title": "Iniciar sesión",
+                "login.email": "Email",
+                "login.password": "Contraseña",
+                "login.submit": "Iniciar sesión",
+                "login.noAccount": "¿No tienes cuenta?",
+                "login.register": "Regístrate",
+                "login.or": "O",
+                
+                "register.title": "Crear cuenta",
+                "register.name": "Nombre completo",
+                "register.email": "Email",
+                "register.password": "Contraseña",
+                "register.confirmPassword": "Confirmar contraseña",
+                "register.submit": "Registrarse",
+                "register.haveAccount": "¿Ya tienes cuenta?",
+                "register.login": "Inicia sesión",
+                
+                "createEvent.title": "Crear Evento",
+                "createEvent.description": "Descripción",
+                "createEvent.date": "Fecha",
+                "createEvent.time": "Hora",
+                "createEvent.location": "Ubicación",
+                "createEvent.images": "Imágenes",
+                "createEvent.upload": "Haz clic para subir imágenes",
+                "createEvent.uploadInfo": "Máximo 5 imágenes",
+                
+                "createAnnouncement.title": "Crear Anuncio",
+                "createAnnouncement.description": "Descripción",
+                "createAnnouncement.category": "Categoría",
+                "createAnnouncement.price": "Precio (opcional)",
+                "createAnnouncement.images": "Imágenes",
+                "createAnnouncement.upload": "Haz clic para subir imágenes",
+                "createAnnouncement.uploadInfo": "Máximo 5 imágenes",
+                
+                "editProfile.title": "Editar Perfil",
+                "editProfile.name": "Nombre",
+                "editProfile.bio": "Biografía",
+                "editProfile.email": "Email",
+                "editProfile.phone": "Teléfono (opcional)",
+                "editProfile.location": "Ubicación (opcional)",
+                
+                "imageUpload.title": "Subir imagen",
+                "imageUpload.dragDrop": "Arrastra una imagen aquí o haz clic para seleccionar",
+                "imageUpload.caption": "Descripción (opcional)",
+                
+                "categories.products": "Productos",
+                "categories.services": "Servicios",
+                "categories.jobs": "Empleo",
+                "categories.housing": "Vivienda",
+                "categories.other": "Otros",
+                
+                "common.cancel": "Cancelar",
+                "common.save": "Guardar",
+                "common.upload": "Subir"
+            },
+            en: {
+                "home.title": "Home",
+                "home.welcome": "Welcome to Alfinach Social",
+                "home.description": "Connect with people, discover events and share ads in your community.",
+                "home.getStarted": "Get Started",
+                "home.upcomingEvents": "Upcoming Events",
+                "home.viewAllEvents": "View All Events",
+                
+                "events.title": "Events",
+                "events.search": "Search events...",
+                "events.attend": "Attend",
+                
+                "announcements.title": "Announcements",
+                "announcements.search": "Search announcements...",
+                "announcements.contact": "Contact",
+                
+                "users.title": "Users",
+                "users.search": "Search users...",
+                "users.follow": "Follow",
+                
+                "chat.title": "Messages",
+                "chat.typeMessage": "Type a message...",
+                
+                "profile.edit": "Edit Profile",
+                "profile.events": "Events",
+                "profile.announcements": "Announcements",
+                "profile.followers": "Followers",
+                "profile.myEvents": "My Events",
+                "profile.viewAll": "View All",
+                
+                "notifications.title": "Notifications",
+                "notifications.settings": "Notification Settings",
+                "notifications.events": "Events",
+                "notifications.messages": "Messages",
+                "notifications.announcements": "Announcements",
+                "notifications.followers": "Followers",
+                
+                "tabs.home": "Home",
+                "tabs.events": "Events",
+                "tabs.announcements": "Announcements",
+                "tabs.users": "Users",
+                "tabs.chat": "Chat",
+                "tabs.profile": "Profile",
+                "tabs.notifications": "Notif.",
+                
+                "ai.suggestion": "AI Suggestion",
+                "ai.eventSuggestion": "Based on your interests, we recommend the \"Concert in the Park\" event this Saturday.",
+                "ai.eventDescription": "Would you like to improve your event description? AI can help you make it more attractive.",
+                "ai.improve": "Improve with AI",
+                "ai.announcementPrice": "According to the current market, the recommended price for your bike would be between €250-€300.",
+                "ai.userConnection": "Based on your interests, we recommend connecting with Ana García, as you share an affinity for cultural events.",
+                "ai.chatResponse": "Suggested response: \"Yes, I'd love to go. What time shall we meet?\"",
+                "ai.useResponse": "Use Response",
+                "ai.profileImprovement": "Your profile could be more attractive if you add a photo and complete your bio with more details about your interests.",
+                
+                "login.title": "Login",
+                "login.email": "Email",
+                "login.password": "Password",
+                "login.submit": "Login",
+                "login.noAccount": "Don't have an account?",
+                "login.register": "Register",
+                "login.or": "Or",
+                
+                "register.title": "Create Account",
+                "register.name": "Full Name",
+                "register.email": "Email",
+                "register.password": "Password",
+                "register.confirmPassword": "Confirm Password",
+                "register.submit": "Register",
+                "register.haveAccount": "Already have an account?",
+                "register.login": "Login",
+                
+                "createEvent.title": "Create Event",
+                "createEvent.description": "Description",
+                "createEvent.date": "Date",
+                "createEvent.time": "Time",
+                "createEvent.location": "Location",
+                "createEvent.images": "Images",
+                "createEvent.upload": "Click to upload images",
+                "createEvent.uploadInfo": "Maximum 5 images",
+                
+                "createAnnouncement.title": "Create Announcement",
+                "createAnnouncement.description": "Description",
+                "createAnnouncement.category": "Category",
+                "createAnnouncement.price": "Price (optional)",
+                "createAnnouncement.images": "Images",
+                "createAnnouncement.upload": "Click to upload images",
+                "createAnnouncement.uploadInfo": "Maximum 5 images",
+                
+                "editProfile.title": "Edit Profile",
+                "editProfile.name": "Name",
+                "editProfile.bio": "Bio",
+                "editProfile.email": "Email",
+                "editProfile.phone": "Phone (optional)",
+                "editProfile.location": "Location (optional)",
+                
+                "imageUpload.title": "Upload Image",
+                "imageUpload.dragDrop": "Drag an image here or click to select",
+                "imageUpload.caption": "Caption (optional)",
+                
+                "categories.products": "Products",
+                "categories.services": "Services",
+                "categories.jobs": "Jobs",
+                "categories.housing": "Housing",
+                "categories.other": "Other",
+                
+                "common.cancel": "Cancel",
+                "common.save": "Save",
+                "common.upload": "Upload"
+            },
+            ru: {
+                "home.title": "Главная",
+                "home.welcome": "Добро пожаловать в Alfinach Social",
+                "home.description": "Общайтесь с людьми, открывайте события и делитесь объявлениями в вашем сообществе.",
+                "home.getStarted": "Начать",
+                "home.upcomingEvents": "Предстоящие события",
+                "home.viewAllEvents": "Посмотреть все события",
+                
+                "events.title": "События",
+                "events.search": "Поиск событий...",
+                "events.attend": "Присоединиться",
+                
+                "announcements.title": "Объявления",
+                "announcements.search": "Поиск объявлений...",
+                "announcements.contact": "Связаться",
+                
+                "users.title": "Пользователи",
+                "users.search": "Поиск пользователей...",
+                "users.follow": "Подписаться",
+                
+                "chat.title": "Сообщения",
+                "chat.typeMessage": "Напишите сообщение...",
+                
+                "profile.edit": "Редактировать профиль",
+                "profile.events": "События",
+                "profile.announcements": "Объявления",
+                "profile.followers": "Подписчики",
+                "profile.myEvents": "Мои события",
+                "profile.viewAll": "Посмотреть все",
+                
+                "notifications.title": "Уведомления",
+                "notifications.settings": "Настройки уведомлений",
+                "notifications.events": "События",
+                "notifications.messages": "Сообщения",
+                "notifications.announcements": "Объявления",
+                "notifications.followers": "Подписчики",
+                
+                "tabs.home": "Главная",
+                "tabs.events": "События",
+                "tabs.announcements": "Объявления",
+                "tabs.users": "Пользователи",
+                "tabs.chat": "Чат",
+                "tabs.profile": "Профиль",
+                "tabs.notifications": "Уведомл.",
+                
+                "ai.suggestion": "Предложение ИИ",
+                "ai.eventSuggestion": "Основываясь на ваших интересах, мы рекомендуем событие \"Концерт в парке\" в эту субботу.",
+                "ai.eventDescription": "Хотите улучшить описание вашего события? ИИ может помочь сделать его более привлекательным.",
+                "ai.improve": "Улучшить с ИИ",
+                "ai.announcementPrice": "Согласно текущему рынку, рекомендованная цена для вашего велосипеда составит от €250 до €300.",
+                "ai.userConnection": "Основываясь на ваших интересах, мы рекомендуем связаться с Аной Гарсией, так как вы разделяете интерес к культурным событиям.",
+                "ai.chatResponse": "Предлагаемый ответ: \"Да, я бы с удовольствием пошел. Во сколько встретимся?\"",
+                "ai.useResponse": "Использовать ответ",
+                "ai.profileImprovement": "Ваш профиль может быть более привлекательным, если вы добавите фотографию и заполните биографию дополнительными деталями о ваших интересах.",
+                
+                "login.title": "Войти",
+                "login.email": "Электронная почта",
+                "login.password": "Пароль",
+                "login.submit": "Войти",
+                "login.noAccount": "Нет аккаунта?",
+                "login.register": "Зарегистрироваться",
+                "login.or": "Или",
+                
+                "register.title": "Создать аккаунт",
+                "register.name": "Полное имя",
+                "register.email": "Электронная почта",
+                "register.password": "Пароль",
+                "register.confirmPassword": "Подтвердить пароль",
+                "register.submit": "Зарегистрироваться",
+                "register.haveAccount": "Уже есть аккаунт?",
+                "register.login": "Войти",
+                
+                "createEvent.title": "Создать событие",
+                "createEvent.description": "Описание",
+                "createEvent.date": "Дата",
+                "createEvent.time": "Время",
+                "createEvent.location": "Местоположение",
+                "createEvent.images": "Изображения",
+                "createEvent.upload": "Нажмите, чтобы загрузить изображения",
+                "createEvent.uploadInfo": "Максимум 5 изображений",
+                
+                "createAnnouncement.title": "Создать объявление",
+                "createAnnouncement.description": "Описание",
+                "createAnnouncement.category": "Категория",
+                "createAnnouncement.price": "Цена (необязательно)",
+                "createAnnouncement.images": "Изображения",
+                "createAnnouncement.upload": "Нажмите, чтобы загрузить изображения",
+                "createAnnouncement.uploadInfo": "Максимум 5 изображений",
+                
+                "editProfile.title": "Редактировать профиль",
+                "editProfile.name": "Имя",
+                "editProfile.bio": "Биография",
+                "editProfile.email": "Электронная почта",
+                "editProfile.phone": "Телефон (необязательно)",
+                "editProfile.location": "Местоположение (необязательно)",
+                
+                "imageUpload.title": "Загрузить изображение",
+                "imageUpload.dragDrop": "Перетащите изображение сюда или нажмите для выбора",
+                "imageUpload.caption": "Подпись (необязательно)",
+                
+                "categories.products": "Товары",
+                "categories.services": "Услуги",
+                "categories.jobs": "Работа",
+                "categories.housing": "Жилье",
+                "categories.other": "Другое",
+                
+                "common.cancel": "Отмена",
+                "common.save": "Сохранить",
+                "common.upload": "Загрузить"
+            }
+        };
+        
+        // Estado de la aplicación
+        const appState = {
+            currentUser: null,
+            currentLanguage: 'es',
+            activeSection: 'home',
+            uploadedImages: {
+                event: [],
+                announcement: []
+            }
+        };
+        
+        // Función para cambiar el idioma
+        function updateLanguage(lang) {
+            appState.currentLanguage = lang;
+            document.querySelectorAll('[data-i18n]').forEach(element => {
+                const key = element.getAttribute('data-i18n');
+                if (translations[lang][key]) {
+                    element.textContent = translations[lang][key];
+                }
+            });
+            
+            document.querySelectorAll('[data-i18n-placeholder]').forEach(element => {
+                const key = element.getAttribute('data-i18n-placeholder');
+                if (translations[lang][key]) {
+                    element.placeholder = translations[lang][key];
+                }
+            });
+            
+            // Actualizar opciones de categorías
+            document.querySelectorAll('.category-select option').forEach(option => {
+                const key = option.getAttribute('data-i18n');
+                if (translations[lang][key]) {
+                    option.textContent = translations[lang][key];
+                }
+            });
+            
+            showNotification(`Idioma cambiado a ${document.querySelector(`#languageSelector option[value="${lang}"]`).textContent}`);
+        }
+        
+        // Función para mostrar notificaciones
+        function showNotification(message) {
+            // Crear elemento de notificación
+            const notification = document.createElement('div');
+            notification.className = 'notification-toast';
+            notification.innerHTML = `
+                <div class="notification-content">
+                    <div class="notification-message">${message}</div>
+                </div>
+                <button class="notification-close">&times;</button>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Funcionalidad del botón de cerrar
+            const closeBtn = notification.querySelector('.notification-close');
+            closeBtn.addEventListener('click', function() {
+                notification.style.animation = 'slideUp 0.3s ease-out reverse';
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 300);
+            });
+            
+            // Cierre automático después de 5 segundos
+            setTimeout(() => {
+                if (document.body.contains(notification)) {
+                    notification.style.animation = 'slideUp 0.3s ease-out reverse';
+                    setTimeout(() => {
+                        if (document.body.contains(notification)) {
+                            document.body.removeChild(notification);
+                        }
+                    }, 300);
+                }
+            }, 5000);
+        }
+        
+        // Navegación entre secciones
+        function navigateToSection(sectionId) {
+            // Actualizar sección activa
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.remove('active');
+            });
+            document.getElementById(sectionId).classList.add('active');
+            
+            // Actualizar pestaña activa
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.classList.remove('active');
+                if (tab.getAttribute('data-section') === sectionId) {
+                    tab.classList.add('active');
+                }
+            });
+            
+            appState.activeSection = sectionId;
+        }
+        
+        // Inicializar la aplicación
+        document.addEventListener('DOMContentLoaded', function() {
+            // Configurar selector de idioma
+            document.getElementById('languageSelector').addEventListener('change', function() {
+                updateLanguage(this.value);
+            });
+            
+            // Configurar navegación de pestañas
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.addEventListener('click', function() {
+                    const sectionId = this.getAttribute('data-section');
+                    navigateToSection(sectionId);
+                });
+            });
+            
+            // Configurar botones de acción principales
+            document.getElementById('joinCommunityBtn').addEventListener('click', function() {
+                navigateToSection('login');
+            });
+            
+            // Configurar botones de login y registro
+            document.getElementById('registerLink').addEventListener('click', function(e) {
+                e.preventDefault();
+                navigateToSection('register');
+            });
+            
+            document.getElementById('loginLink').addEventListener('click', function(e) {
+                e.preventDefault();
+                navigateToSection('login');
+            });
+            
+            // Configurar botones de login y registro
+            document.getElementById('loginBtn').addEventListener('click', function() {
+                const email = document.getElementById('loginEmail').value;
+                const password = document.getElementById('loginPassword').value;
+                
+                if (email && password) {
+                    // Simular inicio de sesión
+                    appState.currentUser = {
+                        name: 'John Doe',
+                        email: email,
+                        avatar: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=580&q=80'
+                    };
+                    
+                    showNotification('Inicio de sesión exitoso');
+                    navigateToSection('home');
+                } else {
+                    showNotification('Por favor, completa todos los campos');
+                }
+            });
+            
+            document.getElementById('registerBtn').addEventListener('click', function() {
+                const name = document.getElementById('registerName').value;
+                const email = document.getElementById('registerEmail').value;
+                const password = document.getElementById('registerPassword').value;
+                const confirmPassword = document.getElementById('registerConfirmPassword').value;
+                
+                if (name && email && password) {
+                    if (password === confirmPassword) {
+                        // Simular registro
+                        appState.currentUser = {
+                            name: name,
+                            email: email,
+                            avatar: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=580&q=80'
+                        };
+                        
+                        showNotification('Registro exitoso');
+                        navigateToSection('home');
+                    } else {
+                        showNotification('Las contraseñas no coinciden');
+                    }
+                } else {
+                    showNotification('Por favor, completa todos los campos');
+                }
+            });
+            
+            // Configurar botones flotantes
+            document.getElementById('createEventBtn').addEventListener('click', function() {
+                navigateToSection('createEvent');
+            });
+            
+            document.getElementById('createAnnouncementBtn').addEventListener('click', function() {
+                navigateToSection('createAnnouncement');
+            });
+            
+            document.getElementById('newChatBtn').addEventListener('click', function() {
+                showNotification('Función para nueva conversación. En la aplicación real, esto abriría un formulario para iniciar un nuevo chat.');
+            });
+            
+            // Configurar botones de chat
+            document.getElementById('chatWithAna').addEventListener('click', function() {
+                openChatConversation('Ana García');
+            });
+            
+            document.getElementById('chatWithCarlos').addEventListener('click', function() {
+                openChatConversation('Carlos Ruiz');
+            });
+            
+            document.getElementById('backToChatList').addEventListener('click', function() {
+                navigateToSection('chat');
+            });
+            
+            // Configurar botón de imagen en chat
+            document.getElementById('chatImageBtn').addEventListener('click', function() {
+                openImageUploadModal('chat');
+            });
+            
+            // Configurar botón de enviar mensaje
+            document.querySelector('.chat-send-btn').addEventListener('click', function() {
+                const input = document.querySelector('.chat-input');
+                const message = input.value.trim();
+                
+                if (message) {
+                    // Simular envío de mensaje
+                    const chatMessagesContainer = document.querySelector('.chat-messages-container');
+                    const messageElement = document.createElement('div');
+                    messageElement.className = 'chat-message sent';
+                    messageElement.innerHTML = `<div class="chat-bubble">${message}</div>`;
+                    chatMessagesContainer.appendChild(messageElement);
+                    
+                    // Limpiar input y hacer scroll al final
+                    input.value = '';
+                    chatMessagesContainer.scrollTop = chatMessagesContainer.scrollHeight;
+                    
+                    // Simular respuesta después de un momento
+                    setTimeout(() => {
+                        const responseElement = document.createElement('div');
+                        responseElement.className = 'chat-message received';
+                        responseElement.innerHTML = `<div class="chat-bubble">Gracias por tu mensaje. Te responderé pronto.</div>`;
+                        chatMessagesContainer.appendChild(responseElement);
+                        chatMessagesContainer.scrollTop = chatMessagesContainer.scrollHeight;
+                    }, 1000);
+                }
+            });
+            
+            // Configurar botón de cambio de foto de perfil
+            document.getElementById('changeProfilePicBtn').addEventListener('click', function() {
+                openImageUploadModal('profile');
+            });
+            
+            document.getElementById('editProfilePicBtn').addEventListener('click', function() {
+                openImageUploadModal('profile');
+            });
+            
+            // Configurar botón de editar perfil
+            document.querySelector('#profile .btn-outline').addEventListener('click', function() {
+                // Cargar datos del usuario actual en el formulario
+                document.getElementById('profileName').value = appState.currentUser.name;
+                document.getElementById('profileEmail').value = appState.currentUser.email;
+                
+                navigateToSection('editProfile');
+            });
+            
+            // Configurar botones de guardar y cancelar en formularios
+            document.getElementById('cancelEventBtn').addEventListener('click', function() {
+                navigateToSection('events');
+            });
+            
+            document.getElementById('saveEventBtn').addEventListener('click', function() {
+                const title = document.getElementById('eventTitle').value;
+                const description = document.getElementById('eventDescription').value;
+                
+                if (title && description) {
+                    showNotification('Evento creado exitosamente');
+                    navigateToSection('events');
+                } else {
+                    showNotification('Por favor, completa los campos obligatorios');
+                }
+            });
+            
+            document.getElementById('cancelAnnouncementBtn').addEventListener('click', function() {
+                navigateToSection('announcements');
+            });
+            
+            document.getElementById('saveAnnouncementBtn').addEventListener('click', function() {
+                const title = document.getElementById('announcementTitle').value;
+                const description = document.getElementById('announcementDescription').value;
+                
+                if (title && description) {
+                    showNotification('Anuncio creado exitosamente');
+                    navigateToSection('announcements');
+                } else {
+                    showNotification('Por favor, completa los campos obligatorios');
+                }
+            });
+            
+            document.getElementById('cancelEditProfileBtn').addEventListener('click', function() {
+                navigateToSection('profile');
+            });
+            
+            document.getElementById('saveProfileBtn').addEventListener('click', function() {
+                const name = document.getElementById('profileName').value;
+                const bio = document.getElementById('profileBio').value;
+                const email = document.getElementById('profileEmail').value;
+                
+                if (name && email) {
+                    // Actualizar datos del usuario
+                    appState.currentUser.name = name;
+                    
+                    showNotification('Perfil actualizado exitosamente');
+                    navigateToSection('profile');
+                } else {
+                    showNotification('Por favor, completa los campos obligatorios');
+                }
+            });
+            
+            // Configurar interruptores de notificaciones
+            document.querySelectorAll('.toggle').forEach(toggle => {
+                toggle.addEventListener('click', function() {
+                    this.classList.toggle('active');
+                });
+            });
+            
+            // Configurar botones de asistir y seguir
+            document.querySelectorAll('.btn').forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    if (!this.classList.contains('btn-outline') && 
+                        !this.classList.contains('btn-small') && 
+                        !this.classList.contains('btn-cancel') &&
+                        !this.classList.contains('btn-secondary') &&
+                        this.id !== 'saveEventBtn' &&
+                        this.id !== 'saveAnnouncementBtn' &&
+                        this.id !== 'saveProfileBtn' &&
+                        this.id !== 'loginBtn' &&
+                        this.id !== 'registerBtn') {
+                        e.preventDefault();
+                        const action = this.textContent;
+                        showNotification(`Acción: ${action}. En la aplicación real, esto realizaría la acción correspondiente.`);
+                    }
+                });
+            });
+            
+            // Configurar filtros
+            document.querySelectorAll('.filter-chip').forEach(chip => {
+                chip.addEventListener('click', function() {
+                    document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    const filter = this.getAttribute('data-filter');
+                    showNotification(`Filtro aplicado: ${this.textContent}`);
+                });
+            });
+            
+            // Configurar subida de imágenes
+            document.getElementById('eventImageUpload').addEventListener('click', function() {
+                openImageUploadModal('event');
+            });
+            
+            document.getElementById('announcementImageUpload').addEventListener('click', function() {
+                openImageUploadModal('announcement');
+            });
+            
+            // Configurar modal de subida de imágenes
+            const imageUploadModal = document.getElementById('imageUploadModal');
+            const imagePreviewContainer = document.getElementById('imagePreviewContainer');
+            const closeModalBtn = document.getElementById('closeModalBtn');
+            const cancelUploadBtn = document.getElementById('cancelUploadBtn');
+            const confirmUploadBtn = document.getElementById('confirmUploadBtn');
+            
+            function openImageUploadModal(context) {
+                imageUploadModal.style.display = 'flex';
+                imageUploadModal.setAttribute('data-context', context);
+                
+                // Resetear el modal
+                imagePreviewContainer.innerHTML = `
+                    <div class="image-preview-placeholder">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <div data-i18n="imageUpload.dragDrop">Arrastra una imagen aquí o haz clic para seleccionar</div>
+                    </div>
+                `;
+                document.getElementById('imageCaption').value = '';
+            }
+            
+            closeModalBtn.addEventListener('click', function() {
+                imageUploadModal.style.display = 'none';
+            });
+            
+            cancelUploadBtn.addEventListener('click', function() {
+                imageUploadModal.style.display = 'none';
+            });
+            
+            confirmUploadBtn.addEventListener('click', function() {
+                const context = imageUploadModal.getAttribute('data-context');
+                
+                // Simular subida de imagen
+                const placeholder = imagePreviewContainer.querySelector('.image-preview-placeholder');
+                if (placeholder) {
+                    // Simular selección de archivo
+                    imagePreviewContainer.innerHTML = `
+                        <img src="https://images.unsplash.com/photo-1501854140801-50d01698950b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Imagen seleccionada">
+                    `;
+                    
+                    // Añadir a la lista de imágenes subidas
+                    if (context === 'event') {
+                        appState.uploadedImages.event.push('https://images.unsplash.com/photo-1501854140801-50d01698950b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80');
+                        updateUploadedImages('event');
+                    } else if (context === 'announcement') {
+                        appState.uploadedImages.announcement.push('https://images.unsplash.com/photo-1501854140801-50d01698950b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80');
+                        updateUploadedImages('announcement');
+                    } else if (context === 'profile') {
+                        // Actualizar avatar de perfil
+                        document.getElementById('profileAvatar').innerHTML = `
+                            <img src="https://images.unsplash.com/photo-1501854140801-50d01698950b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="John Doe">
+                            <button class="image-upload-btn" id="changeProfilePicBtn">
+                                <i class="fas fa-camera"></i>
+                            </button>
+                        `;
+                        document.getElementById('editProfileAvatar').src = 'https://images.unsplash.com/photo-1501854140801-50d01698950b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80';
+                    }
+                    
+                    showNotification('Imagen subida exitosamente');
+                }
+                
+                imageUploadModal.style.display = 'none';
+            });
+            
+            // Simular selección de imagen
+            imagePreviewContainer.addEventListener('click', function() {
+                const placeholder = this.querySelector('.image-preview-placeholder');
+                if (placeholder) {
+                    this.innerHTML = `
+                        <img src="https://images.unsplash.com/photo-1501854140801-50d01698950b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Imagen seleccionada">
+                    `;
+                }
+            });
+            
+            // Función para actualizar las imágenes subidas
+            function updateUploadedImages(context) {
+                const container = document.getElementById(`${context}UploadedImages`);
+                container.innerHTML = '';
+                
+                appState.uploadedImages[context].forEach((imageSrc, index) => {
+                    const imageElement = document.createElement('div');
+                    imageElement.className = 'uploaded-image';
+                    imageElement.innerHTML = `
+                        <img src="${imageSrc}" alt="Imagen subida">
+                        <button class="remove-image" data-index="${index}">&times;</button>
+                    `;
+                    container.appendChild(imageElement);
+                });
+                
+                // Configurar botones de eliminar
+                container.querySelectorAll('.remove-image').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const index = parseInt(this.getAttribute('data-index'));
+                        appState.uploadedImages[context].splice(index, 1);
+                        updateUploadedImages(context);
+                    });
+                });
+            }
+            
+            // Configurar modal de imagen completa
+            const fullscreenModal = document.getElementById('fullscreenModal');
+            const fullscreenImage = document.getElementById('fullscreenImage');
+            const closeFullscreen = document.getElementById('closeFullscreen');
+            
+            // Abrir imagen completa al hacer clic en imágenes del chat
+            document.addEventListener('click', function(e) {
+                if (e.target.classList.contains('chat-image')) {
+                    fullscreenImage.src = e.target.src;
+                    fullscreenModal.style.display = 'flex';
+                }
+            });
+            
+            closeFullscreen.addEventListener('click', function() {
+                fullscreenModal.style.display = 'none';
+            });
+            
+            // Cerrar imagen completa al hacer clic fuera de la imagen
+            fullscreenModal.addEventListener('click', function(e) {
+                if (e.target === fullscreenModal) {
+                    fullscreenModal.style.display = 'none';
+                }
+            });
+            
+            // Configurar botones de sugerencias de IA
+            document.querySelectorAll('.ai-suggestion .btn-small').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const suggestion = this.parentElement.querySelector('div').textContent;
+                    showNotification(`Sugerencia aplicada: ${suggestion}`);
+                });
+            });
+            
+            // Inicializar la aplicación en la sección de inicio
+            navigateToSection('home');
+        });
+        
+        // Función para abrir conversación de chat
+        function openChatConversation(userName) {
+            navigateToSection('chatConversation');
+            
+            // Actualizar el nombre en la cabecera del chat
+            document.querySelector('.chat-header-name').textContent = userName;
+        }
+    </script>
+</body>
+</html>
